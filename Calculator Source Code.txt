@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scientific Calculator</title>
+
+<style>
+body {
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+}
+
+/* BOLDER ORANGE */
+:root {
+    --orange: #ff8c00; /* strong orange */
+}
+
+.calculator {
+    width: 260px;
+    background: black;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px var(--orange); /* stronger glow */
+}
+
+.display {
+    width: 100%;
+    height: 55px;
+    background: black;
+    color: var(--orange);
+    border: 3px solid var(--orange); /* thicker border */
+    border-radius: 6px;
+    text-align: right;
+    font-size: 20px;
+    font-weight: bold; /* bold text */
+    padding: 10px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+}
+
+button {
+    height: 42px;
+    background: black;
+    color: var(--orange);
+    border: 2px solid var(--orange); /* thicker */
+    font-size: 15px;
+    font-weight: bold; /* bold numbers */
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* STRONG HOVER EFFECT */
+button:hover {
+    background: var(--orange);
+    color: black;
+    box-shadow: 0 0 10px var(--orange);
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+    <input type="text" id="display" class="display" readonly>
+
+    <div class="buttons">
+        <button onclick="clearDisplay()">C</button>
+        <button onclick="del()">DEL</button>
+        <button onclick="append('%')">%</button>
+        <button onclick="append('/')">÷</button>
+
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+        <button onclick="append('*')">×</button>
+
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+        <button onclick="append('-')">−</button>
+
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+        <button onclick="append('+')">+</button>
+
+        <button onclick="append('0')">0</button>
+        <button onclick="append('.')">.</button>
+        <button onclick="calculate()">=</button>
+        <button onclick="append('Math.PI')">π</button>
+
+        <!-- Scientific -->
+        <button onclick="append('Math.sin(')">sin</button>
+        <button onclick="append('Math.cos(')">cos</button>
+        <button onclick="append('Math.tan(')">tan</button>
+        <button onclick="append('Math.log10(')">log</button>
+
+        <button onclick="append('Math.sqrt(')">√</button>
+        <button onclick="append('Math.pow(')">xʸ</button>
+        <button onclick="append('Math.E')">e</button>
+        <button onclick="append(')')">)</button>
+    </div>
+</div>
+
+<script>
+let display = document.getElementById("display");
+
+function append(value) {
+    display.value += value;
+}
+
+function clearDisplay() {
+    display.value = "";
+}
+
+function del() {
+    display.value = display.value.slice(0, -1);
+}
+
+function calculate() {
+    try {
+        display.value = eval(display.value);
+    } catch {
+        display.value = "Error";
+    }
+}
+</script>
+
+</body>
+</html>
